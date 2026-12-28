@@ -10,7 +10,8 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY knexfile.js ./
 COPY src ./src
 COPY docker-entrypoint.sh ./
-RUN chmod +x docker-entrypoint.sh
+# Strip CRLF in case of a Windows checkout (autocrlf), or the shebang breaks.
+RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod +x docker-entrypoint.sh
 
 USER node
 
