@@ -1,69 +1,11 @@
-// Update with your config settings.
+const buildConfig = require('./src/database/knexConfig');
 
+// All environments share the same env-based configuration (see
+// src/database/knexConfig.js and .env.example). The only difference is the
+// default database name: "bethehero_test" for test, "bethehero" otherwise,
+// unless DB_NAME is explicitly set.
 module.exports = {
-
-  development: {
-    client: 'postgresql',
-    connection: {
-      database: 'node-training',
-      user:     'postgres',
-      password: 'mysql'
-    },
-    pool: {
-      min: 2,
-      max: 10
-    },
-    migrations: {
-      directory: './src/database/migrations'
-    }
-  },
-
-  test:{
-    client: 'postgresql',
-    connection: {
-      database: 'node-training-test',
-      user:     'postgres',
-      password: 'mysql'
-    },
-    pool: {
-      min: 2,
-      max: 10
-    },
-    migrations: {
-      directory: './src/database/migrations'
-    }
-  },
-
-  staging: {
-    client: 'postgresql',
-    connection: {
-      database: 'my_db',
-      user:     'username',
-      password: 'password'
-    },
-    pool: {
-      min: 2,
-      max: 10
-    },
-    migrations: {
-      tableName: 'knex_migrations'
-    }
-  },
-
-  production: {
-    client: 'postgresql',
-    connection: {
-      database: 'my_db',
-      user:     'username',
-      password: 'password'
-    },
-    pool: {
-      min: 2,
-      max: 10
-    },
-    migrations: {
-      tableName: 'knex_migrations'
-    }
-  }
-
+    development: buildConfig('development'),
+    test: buildConfig('test'),
+    production: buildConfig('production'),
 };
